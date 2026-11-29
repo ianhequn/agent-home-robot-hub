@@ -2,6 +2,8 @@
 
 **项目网页：**[具身系统计划](https://ianhequn.github.io/agent-home-robot-hub/) · [网页源码](index.html)
 
+**Skill 专页：**[sensor-onboarding 中英文网页](https://ianhequn.github.io/agent-home-robot-hub/skills/sensor-onboarding/) · [中文 README](skills/sensor-onboarding/README.zh-CN.md) · [English README](skills/sensor-onboarding/README.md)
+
 本仓库是大创项目的**开源入口与集成实验场**。七个原工程仓库继续独立维护；这里承载跨仓库的接口检查工具、Agent 接入流程、项目状态和验证路线。
 
 ## 当前主贡献

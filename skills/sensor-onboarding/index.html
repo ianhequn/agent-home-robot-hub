@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111a17">
+  <meta name="description" content="sensor-onboarding — 让每一条感知反馈都有据可查。Agent Skills 格式的传感器接入流程与 Embodied Feedback Harness。">
+  <title>sensor-onboarding · 让感知反馈有据可查</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./page.css">
+  <script defer src="./page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
+  <div class="top-rule"></div>
+  <header class="header wrap">
+    <a class="wordmark" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EFH<span class="slash">/</span>SKILLS</span></a>
+    <nav aria-label="Section navigation">
+      <a href="#why" data-zh="贡献" data-en="WHY">贡献</a>
+      <a href="#how" data-zh="使用" data-en="USE">使用</a>
+      <a href="#scope" data-zh="边界" data-en="SCOPE">边界</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-switch" type="button" id="language" aria-label="Switch language" aria-pressed="false">EN <span>↗</span></button>
+      <a class="github-link" href="https://github.com/ianhequn/agent-home-robot-hub/tree/main/skills/sensor-onboarding" target="_blank" rel="noopener noreferrer">GITHUB <span>↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-meta"><span><span class="live-dot"></span> AGENT SKILLS FORMAT / V0.1</span><span data-zh="一个可检查的具身反馈入口" data-en="AN EVIDENCE GATE FOR EMBODIED FEEDBACK">一个可检查的具身反馈入口</span></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="overline" data-zh="从传感器，到可信观测" data-en="FROM SENSOR TO ACCOUNTABLE OBSERVATION">从传感器，到可信观测</p>
+          <h1 id="title"><span>SENSOR</span><span>ONBOARDING<span class="period">.</span></span></h1>
+          <p class="headline" data-zh="让每一条感知反馈，<br>都有据可查。" data-en="MAKE EVERY OBSERVATION<br>ACCOUNTABLE.">让每一条感知反馈，<br>都有据可查。</p>
+          <p class="lede" data-zh="一个面向机器人与其他具身设备的 Agent Skill：盘点输入、检查时间与坐标、核对标定，并留下可复查的接入证据。" data-en="An Agent Skill for robots and other embodied devices: inventory the input, check time and frames, verify calibration, and leave a reviewable evidence trail.">一个面向机器人与其他具身设备的 Agent Skill：盘点输入、检查时间与坐标、核对标定，并留下可复查的接入证据。</p>
+          <div class="hero-actions"><a class="primary" href="#how"><span data-zh="开始使用" data-en="GET STARTED">开始使用</span><b>↘</b></a><a class="secondary" href="https://github.com/ianhequn/agent-home-robot-hub/blob/main/skills/sensor-onboarding/README.zh-CN.md" id="readme-link"><span data-zh="阅读 README" data-en="READ THE README">阅读 README</span><b>↗</b></a></div>
+        </div>
+        <div class="instrument" aria-label="Schematic signal validation panel" role="img">
+          <div class="instrument-top"><span>OBSERVATION / 001</span><span class="blink">● LIVE SCHEMATIC</span></div>
+          <div class="instrument-main">
+            <div class="wave-grid"></div>
+            <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"><path class="line-muted" d="M0 145H600"/><path class="signal" d="M0 145H56L78 91L111 196L145 140H173L201 68L234 204L263 139H305L327 98L360 175L392 141H420L448 69L482 196L515 137H600"/><circle cx="448" cy="69" r="9"/></svg>
+            <div class="pulse-readout"><span>01:42:08.230 ns</span><span>FRAME / lidar_scan_link</span></div>
+          </div>
+          <div class="instrument-bottom"><span><i></i> CLOCK DOMAIN</span><span><i></i> FRAME + UNIT</span><span><i></i> DEVICE STATUS</span></div>
+          <div class="instrument-id">FIG. 01 / PROPOSED OBSERVATION FLOW</div>
+        </div>
+      </div>
+      <div class="badge-row" aria-label="Project status badges"><span class="badge bright">AGENT SKILLS <b>FORMAT READY</b></span><span class="badge">CROSS-AGENT <b>IMPORTABLE*</b></span><span class="badge">PYTHON <b>3.10+</b></span><span class="badge">LICENSE <b>MIT</b></span></div>
+      <p class="badge-note" data-zh="* 格式符合 Agent Skills 规范；各客户端安装与真实设备接入尚未逐一验证。" data-en="* Conforms to the Agent Skills format; client installs and real-device onboarding have not yet been individually validated.">* 格式符合 Agent Skills 规范；各客户端安装与真实设备接入尚未逐一验证。</p>
+    </section>
+
+    <section class="why section" id="why"><div class="wrap">
+      <div class="section-top"><span class="section-num">01 / THE CONTRIBUTION</span><span class="tiny" data-zh="从一句“接好了”到一份证据" data-en="FROM “CONNECTED” TO EVIDENCE">从一句“接好了”到一份证据</span></div>
+      <div class="why-grid"><h2 data-zh="把感知接入，<br>变成<span>可检查的工程过程。</span>" data-en="TURN SENSOR ONBOARDING<br>INTO <span>AN AUDITABLE PROCESS.</span>">把感知接入，<br>变成<span>可检查的工程过程。</span></h2><p data-zh="一条消息能被发布，不代表上层可以理解它。采样时间、时钟域、坐标系、单位、标定标识和设备状态，决定反馈能否进入后续决策。我们把这些隐藏条件写成明确契约，并交给可运行的检查器。" data-en="A message being published does not mean an agent can interpret it. Sample time, clock domain, coordinate frame, unit, calibration identifier, and device status decide whether feedback is usable. We turn those hidden assumptions into an explicit contract and an executable checker.">一条消息能被发布，不代表上层可以理解它。采样时间、时钟域、坐标系、单位、标定标识和设备状态，决定反馈能否进入后续决策。我们把这些隐藏条件写成明确契约，并交给可运行的检查器。</p></div>
+      <div class="flow" aria-label="Workflow"><div><span>01</span><strong data-zh="盘点输入" data-en="INVENTORY">盘点输入</strong><small>SENSOR / SOURCE</small></div><i>→</i><div><span>02</span><strong data-zh="导出元数据" data-en="EXPORT METADATA">导出元数据</strong><small>JSONL / CONTRACT</small></div><i>→</i><div><span>03</span><strong data-zh="运行质量门" data-en="RUN QUALITY GATE">运行质量门</strong><small>HARNESS / REPORT</small></div><i>→</i><div><span>04</span><strong data-zh="实物核对与记录" data-en="VERIFY & RECORD">实物核对与记录</strong><small>EVIDENCE / LIMITS</small></div></div>
+      <div class="four-cols"><article><span>01 / SKILL</span><h3 data-zh="Agent 流程" data-en="AGENT WORKFLOW">Agent 流程</h3><p data-zh="引导设备资料盘点、运行检查与形成接入记录。" data-en="Guide inventory, checks, and an onboarding record.">引导设备资料盘点、运行检查与形成接入记录。</p></article><article><span>02 / CONTRACT</span><h3 data-zh="观测契约" data-en="OBSERVATION CONTRACT">观测契约</h3><p data-zh="把身份、时间、坐标、单位与状态写成 JSONL 元数据。" data-en="Describe identity, time, frame, unit, and status as JSONL metadata.">把身份、时间、坐标、单位与状态写成 JSONL 元数据。</p></article><article><span>03 / CHECKER</span><h3 data-zh="可执行质量门" data-en="EXECUTABLE GATE">可执行质量门</h3><p data-zh="无第三方依赖的 Python CLI，输出 JSON 报告和退出码。" data-en="A dependency-free Python CLI with JSON reports and exit codes.">无第三方依赖的 Python CLI，输出 JSON 报告和退出码。</p></article><article><span>04 / EVIDENCE</span><h3 data-zh="可复现起点" data-en="REPRODUCIBLE BASELINE">可复现起点</h3><p data-zh="合成雷达样例和自动化测试，给后续真机数据留基准。" data-en="A synthetic LiDAR fixture and tests establish a baseline for future real data.">合成雷达样例和自动化测试，给后续真机数据留基准。</p></article></div>
+    </div></section>
+
+    <section class="how section" id="how"><div class="wrap">
+      <div class="section-top"><span class="section-num">02 / GET STARTED</span><span class="tiny">SKILL + HARNESS</span></div>
+      <div class="how-grid"><div class="how-copy"><h2 data-zh="接入流程，<br><span>现在就能试。</span>" data-en="A WORKFLOW<br><span>YOU CAN RUN NOW.</span>">接入流程，<br><span>现在就能试。</span></h2><p data-zh="Skill 负责指导 Agent 按顺序收集证据；检查器负责读取观测元数据并报告问题。先用仓库中的合成样例试跑，再把真实传感器记录接进来。" data-en="The Skill guides an agent to collect evidence in order. The checker reads observation metadata and reports issues. Start with the synthetic fixture, then bring in records from a real sensor.">Skill 负责指导 Agent 按顺序收集证据；检查器负责读取观测元数据并报告问题。先用仓库中的合成样例试跑，再把真实传感器记录接进来。</p><a href="https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md" class="inline-link" data-zh="查看 v0.1 观测契约 ↗" data-en="READ THE V0.1 CONTRACT ↗">查看 v0.1 观测契约 ↗</a></div>
+      <div class="terminal"><div class="terminal-head"><span>TERMINAL / QUICK START</span><button type="button" id="copy" data-zh="复制命令" data-en="COPY COMMAND">复制命令</button></div><pre><code id="command">git clone https://github.com/ianhequn/agent-home-robot-hub.git
+cd agent-home-robot-hub
+python -m feedback_harness validate \
+  examples/synthetic_lidar.jsonl \
+  --expected-sensor-type laser_scan \
+  --expected-frame lidar_scan_link \
+  --expected-unit m \
+  --max-delay-ms 100 --max-gap-ms 200</code></pre><div class="terminal-foot"><span>PYTHON ≥ 3.10</span><span>DEMO DATA: SYNTHETIC</span></div></div></div>
+      <div class="install"><div><span class="install-label">AGENT INSTALL / OPTIONAL</span><h3 data-zh="把 Skill 带进你的 Agent。" data-en="BRING THE SKILL TO YOUR AGENT.">把 Skill 带进你的 Agent。</h3><p data-zh="支持 Agent Skills 的客户端可导入完整目录。安装 Skill 后，检查器仍需在本仓库克隆中运行。" data-en="Clients supporting Agent Skills can import the complete folder. The checker still runs from a local clone of this repository.">支持 Agent Skills 的客户端可导入完整目录。安装 Skill 后，检查器仍需在本仓库克隆中运行。</p></div><div class="install-command"><code>npx skills add https://github.com/ianhequn/agent-home-robot-hub --skill sensor-onboarding</code><small data-zh="需 Node.js ≥ 22.20；各客户端尚未逐一实测。也可手动复制 skills/sensor-onboarding/。" data-en="Requires Node.js ≥ 22.20; individual client installs are untested. You can also copy skills/sensor-onboarding/ manually.">需 Node.js ≥ 22.20；各客户端尚未逐一实测。也可手动复制 skills/sensor-onboarding/。</small></div></div>
+      <div class="agent-strip"><span>AGENT SKILLS FORMAT</span><b>CODEX</b><b>CLAUDE CODE</b><b>CURSOR</b><b>WINDSURF</b><b>+ MORE</b><small data-zh="格式可导入 ≠ 每个平台已验证" data-en="FORMAT IMPORTABLE ≠ CLIENT VALIDATED">格式可导入 ≠ 每个平台已验证</small></div>
+    </div></section>
+
+    <section class="scope section" id="scope"><div class="wrap">
+      <div class="section-top"><span class="section-num">03 / REALITY CHECK</span><span class="tiny">V0.1 → NEXT</span></div>
+      <div class="scope-grid"><div><h2 data-zh="宏大目标，<br><span>明确证据。</span>" data-en="BOLD AMBITION.<br><span>CLEAR EVIDENCE.</span>">宏大目标，<br><span>明确证据。</span></h2><p data-zh="最终目标是让不同具身设备的反馈进入同一套可解释、可测试、可复查的接入过程。这是一条工程路线，不是当前已验证的通用能力。" data-en="The long-term aim is one interpretable, testable, reviewable onboarding path for feedback from different embodied devices. This is an engineering direction, not a universal capability already proven.">最终目标是让不同具身设备的反馈进入同一套可解释、可测试、可复查的接入过程。这是一条工程路线，不是当前已验证的通用能力。</p></div><div class="scope-list"><div><span>NOW / 现在</span><p data-zh="合成 JSONL 的元数据检查、Skill 流程、自动化测试。" data-en="Synthetic JSONL metadata checks, Skill workflow, automated tests.">合成 JSONL 的元数据检查、Skill 流程、自动化测试。</p></div><div><span>NEXT / 下一步</span><p data-zh="Gazebo 与香橙派真实雷达记录对照，发布通过与失败样例。" data-en="Compare real LiDAR metadata from Gazebo and Orange Pi; publish passing and failing cases.">Gazebo 与香橙派真实雷达记录对照，发布通过与失败样例。</p></div><div><span>LATER / 后续</span><p data-zh="增加 IMU、RGB 适配，测量跨设备复用成本；再评估 Agent 客户端兼容。" data-en="Add IMU and RGB adapters, measure reuse cost, then assess agent-client compatibility.">增加 IMU、RGB 适配，测量跨设备复用成本；再评估 Agent 客户端兼容。</p></div></div></div>
+      <div class="callout"><span>IMPORTANT / 验证边界</span><p data-zh="元数据通过，不等于物理标定正确；类型标签可接受，不等于驱动已实现；Skill 可导入，不等于 Agent 能安全操纵设备。" data-en="Passing metadata does not prove physical calibration; an accepted sensor label does not mean a driver exists; an importable Skill does not authorize safe actuation.">元数据通过，不等于物理标定正确；类型标签可接受，不等于驱动已实现；Skill 可导入，不等于 Agent 能安全操纵设备。</p></div>
+    </div></section>
+  </main>
+  <footer class="footer wrap"><div><a class="wordmark" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EFH<span class="slash">/</span>SKILLS</span></a><p data-zh="一个通往可信具身反馈的开源起点。" data-en="An open starting point for trustworthy embodied feedback.">一个通往可信具身反馈的开源起点。</p></div><div><a href="https://github.com/ianhequn/agent-home-robot-hub/blob/main/skills/sensor-onboarding/README.zh-CN.md" id="footer-readme">README ↗</a><a href="../../">HUB ↗</a><a href="https://github.com/ianhequn/agent-home-robot-hub">GITHUB ↗</a></div><span>© 2026 · MIT</span></footer>
+</body>
+</html>
