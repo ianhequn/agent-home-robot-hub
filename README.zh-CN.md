@@ -37,10 +37,13 @@ npx skills add https://github.com/ianhequn/agent-home-robot-hub --skill sensor-o
 
 | 客户端 | 接入方式 | 本项目验证范围 |
 | --- | --- | --- |
-| Codex、Claude Code、Cursor、Windsurf 等支持 [Agent Skills 规范](https://agentskills.io/specification) 的客户端 | 使用 Skills CLI 安装，或复制 Skill 目录。 | 已验证 Skill 格式；尚未逐一完成客户端会话测试。 |
+| Codex | 使用 Skills CLI 安装，或复制 Skill 目录。 | 已在隔离项目中用上述 GitHub URL 完成面向 Codex 的安装。 |
+| Claude Code、Cursor、Windsurf 等支持 [Agent Skills 规范](https://agentskills.io/specification) 的客户端 | 使用 Skills CLI 安装，或复制 Skill 目录。 | 已验证格式；尚未逐一测试客户端会话。 |
 | GitHub Copilot 或没有相同 Skill 加载机制的客户端 | 让客户端读取 [`SKILL.md`](skills/sensor-onboarding/SKILL.md)，或按其原生指令机制适配。 | 手动指导，不宣称自动加载。 |
 
 **Agent ready** 表示 Skill 遵循开放目录格式，可由支持该格式的客户端安装；不等于每个平台、每类传感器、每台机器人都已验证。运行检查器还需要本地文件和命令执行能力。
+
+安装检查：上述命令在隔离项目中识别出一个 Skill，并把 `SKILL.md` 与 `references/observation-contract.md` 复制到 `.agents/skills/sensor-onboarding/`。这验证的是安装，不代表自动调用或硬件行为已经验证。
 
 ## 运行反馈检查
 

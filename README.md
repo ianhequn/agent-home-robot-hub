@@ -37,10 +37,13 @@ The installed Skill contains its own [observation contract](skills/sensor-onboar
 
 | Client | Skill use | Status here |
 | --- | --- | --- |
-| Codex, Claude Code, Cursor, Windsurf and other [Agent Skills](https://agentskills.io/specification) clients | Install with the Skills CLI or copy the Skill directory. | Skill format validated; individual client sessions are not all tested. |
+| Codex | Install with the Skills CLI or copy the Skill directory. | Skills CLI installation from this GitHub URL passed in an isolated Codex-targeted project. |
+| Claude Code, Cursor, Windsurf and other [Agent Skills](https://agentskills.io/specification) clients | Install with the Skills CLI or copy the Skill directory. | Format validated; individual client sessions have not been tested here. |
 | GitHub Copilot or a client without this Skill loader | Point the client to [`SKILL.md`](skills/sensor-onboarding/SKILL.md) or adapt the instructions to its native mechanism. | Manual guidance; automatic loading is not claimed. |
 
 **Agent ready** means the Skill follows the open directory format and can be installed through clients that support it. It does not certify every client, sensor, or robot. The installed agent also needs local file and command access to run the validator.
+
+Installation check: the command above found one Skill and copied `SKILL.md` plus `references/observation-contract.md` to `.agents/skills/sensor-onboarding/` in an isolated Codex-targeted project. This checks installation, not automatic invocation or hardware behavior.
 
 ## Run the feedback check
 

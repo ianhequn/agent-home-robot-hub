@@ -34,7 +34,8 @@ The Skill follows the [Agent Skills directory format](https://agentskills.io/spe
 
 | Agent environment | Route | Verification in this project |
 | --- | --- | --- |
-| Codex, Claude Code, Cursor, Windsurf and other Agent Skills clients | Install or copy the Skill folder using that client's Skill mechanism. | Format validated; individual client installation not tested here. |
+| Codex | Install or copy the Skill folder. | Skills CLI installation from the GitHub URL passed in an isolated Codex-targeted project. |
+| Claude Code, Cursor, Windsurf and other Agent Skills clients | Install or copy the Skill folder using that client's Skill mechanism. | Format validated; individual client sessions not tested here. |
 | GitHub Copilot or a client without Skill loading | Open [`SKILL.md`](SKILL.md) as task guidance or adapt it to that client's instruction mechanism. | Manual guidance only; no automatic Skill loading claim. |
 
 ### Install

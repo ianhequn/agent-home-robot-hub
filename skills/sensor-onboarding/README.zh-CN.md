@@ -34,7 +34,8 @@ Skill 遵循 [Agent Skills 目录规范](https://agentskills.io/specification)�
 
 | Agent 环境 | 使用方式 | 本项目验证情况 |
 | --- | --- | --- |
-| Codex、Claude Code、Cursor、Windsurf 等支持 Agent Skills 的客户端 | 按各客户端的 Skill 机制安装或复制目录。 | 已验证格式；尚未逐一测试客户端安装。 |
+| Codex | 按其 Skill 机制安装或复制目录。 | 已在隔离项目中使用 GitHub URL 完成 Skills CLI 安装。 |
+| Claude Code、Cursor、Windsurf 等支持 Agent Skills 的客户端 | 按各客户端的 Skill 机制安装或复制目录。 | 已验证格式；尚未逐一测试客户端会话。 |
 | GitHub Copilot 或尚无 Skill 加载机制的客户端 | 把 [`SKILL.md`](SKILL.md) 作为任务说明阅读，或适配其指令机制。 | 仅为手动接入说明，不宣称自动加载。 |
 
 ### 安装
