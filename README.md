@@ -1,62 +1,122 @@
-# Agent 驱动的可扩展具身家居机器人｜项目总站
+<p align="right"><a href="README.zh-CN.md">简体中文</a> · <a href="https://ianhequn.github.io/agent-home-robot-hub/skills/sensor-onboarding/?lang=en">Website</a></p>
 
-**项目网页：**[具身系统计划](https://ianhequn.github.io/agent-home-robot-hub/) · [网页源码](index.html)
+![sensor-onboarding — make every observation accountable](skills/sensor-onboarding/assets/banner.svg)
 
-**Skill 专页：**[sensor-onboarding 中英文网页](https://ianhequn.github.io/agent-home-robot-hub/skills/sensor-onboarding/) · [中文 README](skills/sensor-onboarding/README.zh-CN.md) · [English README](skills/sensor-onboarding/README.md)
+<p align="center">
+  <img alt="Agent Skills format" src="https://img.shields.io/badge/Agent_Skills-format_ready-D8FF65?style=for-the-badge&labelColor=17231e">
+  <img alt="Cross-agent install" src="https://img.shields.io/badge/Cross--agent-installable-59E6C2?style=for-the-badge&labelColor=17231e">
+  <img alt="Python 3.10 or newer" src="https://img.shields.io/badge/Python-3.10%2B-F0F5E9?style=for-the-badge&labelColor=17231e">
+  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-F0F5E9?style=for-the-badge&labelColor=17231e">
+</p>
 
-本仓库是大创项目的**开源入口与集成实验场**。七个原工程仓库继续独立维护；这里承载跨仓库的接口检查工具、Agent 接入流程、项目状态和验证路线。
+<p align="center"><strong>Codex · Claude Code · Cursor · Windsurf · other Agent Skills clients</strong></p>
 
-## 当前主贡献
+# sensor-onboarding
 
-| 贡献 | 现在能运行或使用的部分 | 尚待验证 |
+**Make every observation accountable.** `sensor-onboarding` is an [Agent Skill](skills/sensor-onboarding/SKILL.md) for introducing sensor feedback to an embodied system. It leads an agent from device facts and recorded observations to automated metadata checks, physical verification, and a reviewable onboarding record.
+
+The companion **Embodied Feedback Harness** makes the first quality gate executable. It checks recorded feedback for timestamp order, clock-domain consistency, expected frame and unit, sample gaps, delay thresholds, and device status. It emits a JSON report that can be kept with the device record.
+
+> **Our ambition:** a shared, evidence-driven entry point for feedback from robots, mobile platforms, manipulators, and other sensor-equipped devices. **What exists today:** one portable Skill workflow and a Python v0.1 metadata validator tested on synthetic JSONL. The ambition is a roadmap, not a claim of universal hardware integration.
+
+## Install the Skill
+
+With Node.js 22.20+ and the [Skills CLI](https://github.com/vercel-labs/skills), run this inside the project where you use your agent:
+
+```bash
+npx skills add https://github.com/ianhequn/agent-home-robot-hub --skill sensor-onboarding
+```
+
+The installer detects supported agents and lets you choose a target. To select one explicitly, use `-a`, for example:
+
+```bash
+npx skills add https://github.com/ianhequn/agent-home-robot-hub --skill sensor-onboarding -a codex
+```
+
+The installed Skill contains its own [observation contract](skills/sensor-onboarding/references/observation-contract.md). **The Python validator is not bundled into the Skill installation**; clone this repository when the agent needs to run the check. A manual installation also works: copy the entire `skills/sensor-onboarding/` folder into your agent's configured Skills directory, keeping `SKILL.md` at its root.
+
+| Client | Skill use | Status here |
 | --- | --- | --- |
-| [Embodied Feedback Harness v0.1](docs/feedback-harness.md) | 用 `python -m feedback_harness validate` 检查录制观测的时间、时钟域、坐标、单位和设备状态；附合成样例与测试 | ROS 2 接入、仿真／真机同源验证、物理标定 |
-| [`sensor-onboarding` Skill](skills/sensor-onboarding/SKILL.md) | 引导设备资料盘点、元数据导出、运行检查和形成证据记录 | 自动适配器生成、真实设备接入成功率 |
+| Codex, Claude Code, Cursor, Windsurf and other [Agent Skills](https://agentskills.io/specification) clients | Install with the Skills CLI or copy the Skill directory. | Skill format validated; individual client sessions are not all tested. |
+| GitHub Copilot or a client without this Skill loader | Point the client to [`SKILL.md`](skills/sensor-onboarding/SKILL.md) or adapt the instructions to its native mechanism. | Manual guidance; automatic loading is not claimed. |
 
-最小试跑：`python -m feedback_harness validate examples/synthetic_lidar.jsonl --expected-frame lidar_scan_link --expected-unit m`。这是**元数据检查器的首版**，不代表已有通用硬件接入或自动生成机器人技能。
+**Agent ready** means the Skill follows the open directory format and can be installed through clients that support it. It does not certify every client, sensor, or robot. The installed agent also needs local file and command access to run the validator.
 
-**首个验证问题：**在受控室内环境和有限物品集合中，让机器人依据环境信息寻找目标物品、完成取回，并记录可重复的实验结果。长期目标是让新传感器、技能和平台通过明确接口接入。当前各组件仍处于分散验证阶段，**整机任务闭环尚未完成**。
+## Run the feedback check
 
-项目定义以 `da_chuang_20261112` 的当前维护文档为准；[GitHub 文档镜像](https://github.com/ianhequn/da_chuang_20261112) 的同步状态见 [工作区地图](docs/workspace-map.md)。本页是工程仓库入口，不替代申报书。
+```bash
+git clone https://github.com/ianhequn/agent-home-robot-hub.git
+cd agent-home-robot-hub
+python -m feedback_harness validate examples/synthetic_lidar.jsonl \
+  --expected-sensor-type laser_scan \
+  --expected-frame lidar_scan_link \
+  --expected-unit m \
+  --max-delay-ms 100 --max-gap-ms 200
+```
 
-## 当前基础
+Python 3.10+ is required; the validator has no third-party Python dependencies. The sample is **synthetic**, so a passing report demonstrates the checker, not the calibration of a physical LiDAR.
 
-![当前基础：分散验证](assets/current-baseline.png)
+<details>
+<summary>Example report from the synthetic LiDAR fixture</summary>
 
-> 图片为架构示意，表示已有独立实验及待集成关系，不是整机实拍或已完成闭环的证据。具体完成范围以各仓库的代码、记录和实验结果为准。
+```json
+{
+  "schema_version": "0.1",
+  "source": "examples/synthetic_lidar.jsonl",
+  "records": 3,
+  "sensors": ["lidar_front"],
+  "passed": true,
+  "issues": []
+}
+```
 
-| 仓库 | 在项目中的位置 | 当前可核查内容 |
-| --- | --- | --- |
-| [da_chuang_20261112](https://github.com/ianhequn/da_chuang_20261112) | 项目定义、架构、申报与验证设计 | 项目说明、研究问题分解、架构设计、正文与阶段性工作稿；设计构想不能当作已实现功能 |
-| [ChassisNav_01](https://github.com/ianhequn/ChassisNav_01) | 早期底盘导航仿真实验 | ROS 2/Gazebo/Nav2 相关实验；根 README 仍是占位内容，阅读时以代码和提交记录为准 |
-| [ChassisNav_02_u22_wsl](https://github.com/ianhequn/ChassisNav_02_u22_wsl) | 当前自建底盘仿真基础 | 底盘 URDF、Gazebo、激光雷达、SLAM Toolbox 与 Nav2 配置和迭代记录 |
-| [ros2_22_orangpi3b_261101](https://github.com/ianhequn/ros2_22_orangpi3b_261101) | 真机底盘接入 | 香橙派 3B 上的 ROS 2 底盘串口驱动、IMU/轮速数据与分阶段验证记录 |
-| [ArmPi_Ultra_260913](https://github.com/ianhequn/ArmPi_Ultra_260913) | 机械臂与数据链路 | ROS 2 机械臂控制、关节反馈、LeRobot 数据流与真机回放；现有采集记录为单路 RGB，相机不经 ROS 2 接入 |
-| [remote_SmolVLA](https://github.com/ianhequn/remote_SmolVLA) | 模型训练实验 | SmolVLA 数据检查、训练和环境验证脚本；其存在不代表模型已完成整机任务验证 |
-| [robot_dev_note_261109](https://github.com/ianhequn/robot_dev_note_261109) | 环境与调试记录 | ROS 2、WSL 与香橙派环境搭建、设备配置笔记 |
+</details>
 
-这些仓库保留了各自的 Git 分支和提交历史。它们是**相关的独立工作区**，目前没有用 submodule 或单一构建命令组成一个可直接启动的整机系统。
+Exit code `0` means this metadata passed the selected checks, `1` means an issue was found or the file was empty, and `2` means an argument or file-read error. The full checker contract is in [docs/feedback-harness.md](docs/feedback-harness.md).
 
-## 下一步路线
+## Ask an agent
 
-![下一步：从传感器接入到任务闭环](assets/future-roadmap.png)
+```text
+Use the sensor-onboarding Skill to assess my new LiDAR feed.
+Identify missing device facts first. Export a short observation metadata JSONL,
+run the feedback check, and write an evidence-backed onboarding record.
+Distinguish metadata validation from physical calibration.
+```
 
-近期先把常见传感器的**采样时间、接收时间、坐标系、标定参数、有效性和设备状态**整理成可检查的观测接口，并让仿真与真机数据通过同一接口进入上层。JSON 可描述接口和配置；原始图像、雷达扫描等数据继续由合适的数据通道承载。随后再接入环境认知、Agent 和导航/搜索/操作技能，以寻物取回任务验证协作效果。
+The intended path is **inventory → metadata export → automated check → physical cross-check → evidence record**. The Skill does not generate or execute motion commands.
 
-具体阶段、验收点与未解决问题见 [实施路线](docs/roadmap.md)；当前证据边界见 [状态清单](docs/status.md)。本地目录、Git 仓库和阅读入口见 [工作区地图](docs/workspace-map.md)。
+## What is inside
 
-最近的代码审阅检查点见 [Codex 工程审阅注释（2026-11-28）](docs/codex-review-2026-11-28.md)；其中的建议尚未替代实机验证记录。
+```text
+agent-home-robot-hub/
+├── skills/sensor-onboarding/
+│   ├── SKILL.md                         agent entry point
+│   ├── references/observation-contract.md  portable schema and checks
+│   ├── README.md / README.zh-CN.md      focused Skill documentation
+│   └── index.html                       bilingual Skill website
+├── feedback_harness/                    Python validator CLI
+├── examples/synthetic_lidar.jsonl       synthetic input fixture
+├── tests/                                validator tests
+└── docs/feedback-harness.md             detailed v0.1 contract
+```
 
-## 阅读顺序
+The schema recognizes `laser_scan`, `imu`, `rgb`, `odometry`, and `joint_state` labels. **Recognizing a label is not a driver or raw-data adapter.** Source-specific ROS 2 bridges, bag exporters, TF lookups, camera calibration, and real-device validation remain to be built.
 
-1. 从 [项目定义](https://github.com/ianhequn/da_chuang_20261112) 理解目标、边界和研究问题。
-2. 看 [仿真底盘](https://github.com/ianhequn/ChassisNav_02_u22_wsl) 与 [真机底盘](https://github.com/ianhequn/ros2_22_orangpi3b_261101)，对照传感器、坐标与导航接口。
-3. 看 [机械臂链路](https://github.com/ianhequn/ArmPi_Ultra_260913) 与 [模型训练实验](https://github.com/ianhequn/remote_SmolVLA)，确认操作能力与数据流的实际范围。
-4. 用 [开发笔记](https://github.com/ianhequn/robot_dev_note_261109) 追溯环境和调试过程，再回到本仓库跟踪集成进度。
+## Why this matters
 
-## 更新约定
+When a sensor publishes data, an agent still needs to know *when* it was sampled, *which clock* its timestamps use, *where* its frame is, *what unit* the values use, *which calibration* the setup refers to, and *whether the device reports a fault*. These are engineering preconditions for interpreting feedback. The Skill gives an agent an orderly procedure; the Harness turns part of that procedure into a repeatable check.
 
-- 新增“已完成”状态时，链接到对应代码、运行记录或可重复实验结果。
-- 将计划、候选方案和待验证问题明确标注，避免把设计图当作运行结果。
-- 先保持七个源码仓库各自独立；跨仓库接口、阶段结果和集成说明在本站更新。
-- 图片由图像生成模型制作，用于概览；技术细节以文字、代码和实验记录为准。
+This first version deliberately checks **metadata**, not raw images or point clouds. A valid report cannot establish that a lens is calibrated, a LiDAR is mounted correctly, or a robot can safely navigate.
+
+## Roadmap
+
+1. Export real `LaserScan` metadata from the existing Gazebo base and an Orange Pi run.
+2. Compare simulation and hardware records with the same checks; publish failures as well as passes.
+3. Add IMU and RGB source adapters and measure the work needed for each new device.
+4. Test installation and use across agent clients, then report compatibility from evidence.
+
+The broader robotics work and seven related repositories remain documented in the [project hub](docs/project-hub.md). The [bilingual Skill website](https://ianhequn.github.io/agent-home-robot-hub/skills/sensor-onboarding/) provides a visual introduction.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Feedback and contributions are welcome; please include the data source, clock and frame assumptions, command, and expected report with new adapter or failure-case proposals.

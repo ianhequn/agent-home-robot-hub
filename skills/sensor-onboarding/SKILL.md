@@ -1,22 +1,24 @@
 ---
 name: sensor-onboarding
-description: 接入机器人或其他具身设备的常见传感器反馈时，检查时间、坐标、单位、标定标识和设备状态，并生成可复查的接入记录。用于新传感器接入或仿真与真机反馈对齐；不用于自动操纵硬件。
+description: Use when onboarding a sensor feed for a robot or other embodied device, or aligning simulation and hardware feedback. Inventory the device, export observation metadata, check timestamps, clock domains, frames, units, calibration identifiers and status, then produce an evidence-backed onboarding record. 适用于新传感器接入与仿真/真机反馈对齐；不执行硬件运动。
+license: MIT
 ---
 
-# Sensor Onboarding
+# Sensor onboarding
 
-帮助使用者把一个传感器的数据源转成可验证的观测记录。当前配套工具只校验 JSONL 元数据，不能替代 ROS 2 运行检查或物理标定。
+Turn a new sensor feed into a reviewable observation record. The companion Embodied Feedback Harness checks **recorded JSONL metadata only**. It cannot replace a ROS 2 runtime check, TF inspection, physical calibration, or safe-motion validation.
 
-## 接入流程
+## Workflow
 
-1. 找到实际数据源、驱动配置和设备说明。记录传感器型号、连接方式、消息类型、频率、采样时钟、接收时钟、`frame_id`、单位和标定文件。缺项保持“未知”，不要猜测。
-2. 为一段录制数据生成符合 [契约](../../docs/feedback-harness.md) 的 JSONL 元数据；原始图像、点云或扫描数据保留在原通道，不塞进 JSONL。若两种时间戳属于不同的时钟域，应如实写入不同的 clock ID。
-3. 从仓库根目录运行 `python -m feedback_harness validate <文件.jsonl> --expected-frame <frame> --expected-unit <unit>`。检查退出码和 JSON 报告；错误记录逐项定位后再重跑。
-4. 用已知方向、距离或姿态的实物测试核对 TF、标定、安装方向与单位。仅元数据检查通过不能声称物理输入正确。
-5. 输出一份接入记录：数据源与版本、设备条件、命令、报告、实物核对结果、未解决问题。只有有证据的项目才写成“已验证”。
+1. Inspect the actual source, driver configuration, and device documentation. Record model, connection, message type, rate, sample clock, receive clock, `frame_id`, unit, calibration file or model, and device state. Mark missing facts as unknown; do not invent them.
+2. Read [the portable v0.1 contract](references/observation-contract.md). Export a short UTF-8 JSONL metadata recording. Leave raw images, scans, point clouds, and actuation data in their original channels. Preserve distinct clock IDs when clocks differ.
+3. If a clone of [the source repository](https://github.com/ianhequn/agent-home-robot-hub) and Python 3.10+ are available, run `python -m feedback_harness validate <recording.jsonl> --expected-frame <frame> --expected-unit <unit>` **from the repository root**. Read the exit code and every issue in the JSON report. If the validator is unavailable, mark this check as not run rather than claiming a pass.
+4. For physical hardware, compare known directions, distances, or poses with observations. Check TF, calibration, mounting orientation, and units. A metadata pass is not evidence that the physical input is correct.
+5. Produce an onboarding record with data source and version, device conditions, exact command, report, physical cross-check, unresolved issues, and the status of each claim. Call a capability verified only when the evidence supports it.
 
-## 输出边界
+## Boundaries
 
-- 不根据传感器名称或自由度自动宣称具备导航、抓取或其他技能。
-- 不生成或执行运动命令；新设备的控制能力需要单独的安全与任务验证。
-- 当 `CLOCK_MISMATCH` 出现时，先处理时钟转换或同步，不通过改写时间戳掩盖问题。
+- Never infer navigation, grasping, or other abilities from a sensor name or degrees of freedom.
+- Do not generate or execute motion commands. Control capability requires separate task and safety validation.
+- If the report shows `CLOCK_MISMATCH`, investigate clock conversion or synchronization. Do not rewrite timestamps to hide it.
+- The recognized `sensor_type` labels are schema labels, not implemented hardware drivers.

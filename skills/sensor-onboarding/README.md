@@ -13,7 +13,7 @@
 
 ### Make every observation accountable.
 
-**A Skill for onboarding sensor feedback into embodied systems with an explicit evidence trail.** It guides an agent through device inventory, observation metadata export, automated checks, physical verification, and a reviewable onboarding record. Paired with the [Embodied Feedback Harness](../../docs/feedback-harness.md), it turns ambiguous “the sensor is connected” claims into concrete questions: *when was it sampled, in which clock and frame, in what unit, with which calibration identifier, and in what device state?*
+**A Skill for onboarding sensor feedback into embodied systems with an explicit evidence trail.** It guides an agent through device inventory, observation metadata export, automated checks, physical verification, and a reviewable onboarding record. Paired with the [Embodied Feedback Harness](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md), it turns ambiguous “the sensor is connected” claims into concrete questions: *when was it sampled, in which clock and frame, in what unit, with which calibration identifier, and in what device state?*
 
 > **Big ambition, small verified core.** Our direction is an open, reusable trust boundary between sensors and agents across robots and other embodied devices. **v0.1 currently validates recorded JSONL metadata and has only been exercised with synthetic data and unit tests.** ROS 2 adapters, real hardware calibration, and cross-agent end-to-end installation are future work.
 
@@ -39,13 +39,13 @@ The Skill follows the [Agent Skills directory format](https://agentskills.io/spe
 
 ### Install
 
-If you have Node.js 22.20+ and the [Skills CLI](https://github.com/vercel-labs/skills), try:
+With Node.js 22.20+ and the [Skills CLI](https://github.com/vercel-labs/skills), run:
 
 ```bash
 npx skills add https://github.com/ianhequn/agent-home-robot-hub --skill sensor-onboarding
 ```
 
-The CLI command is offered as a convenience based on its documented repository installation pattern; **we have not yet run this exact install on each client**. For a predictable manual install, clone this repository and copy the entire `skills/sensor-onboarding/` directory to your agent's configured Skills directory. Keep `SKILL.md` at the root of that copied directory. The validator remains in the repository, so keep a local clone available when you want the agent to run it.
+The CLI follows its documented repository installation pattern; **individual client sessions have not all been tested here**. For manual installation, clone this repository and copy the entire `skills/sensor-onboarding/` directory to your agent's configured Skills directory. Keep `SKILL.md` at the root of that copied directory. The Skill includes the [portable observation contract](references/observation-contract.md); the validator remains in the repository, so keep a local clone available when you want the agent to run it.
 
 ```bash
 git clone https://github.com/ianhequn/agent-home-robot-hub.git
@@ -72,7 +72,7 @@ Expected workflow: **identify the data source → capture timestamps and clock d
 
 ## Read the report
 
-The validator emits JSON with `records`, `sensors`, `passed`, and `issues`. Exit code `0` means the recorded metadata passed the selected checks; `1` means issues were found or the file is empty; `2` means an argument or file-read error. See the full [v0.1 contract and limitations](../../docs/feedback-harness.md).
+The validator emits JSON with `records`, `sensors`, `passed`, and `issues`. Exit code `0` means the recorded metadata passed the selected checks; `1` means issues were found or the file is empty; `2` means an argument or file-read error. See the [portable v0.1 contract](references/observation-contract.md) and the [full project contract](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md).
 
 ## Roadmap
 
@@ -83,4 +83,4 @@ The validator emits JSON with `records`, `sensors`, `passed`, and `issues`. Exit
 
 ## Project and license
 
-This Skill belongs to the [Agent Home Robot Hub](../../README.md), which links seven independent engineering repositories. It is released under the repository's [MIT License](../../LICENSE). The banner and page are original project assets; the presentation was inspired by the clarity of [GSAP AI Skills](https://github.com/greensock/gsap-skills), not copied from it.
+This Skill is developed in the [Agent Home Robot Hub](https://github.com/ianhequn/agent-home-robot-hub), whose [project archive](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/project-hub.md) links seven independent engineering repositories. It is released under the repository's [MIT License](https://github.com/ianhequn/agent-home-robot-hub/blob/main/LICENSE). The banner and page are original project assets; the presentation was inspired by the clarity of [GSAP AI Skills](https://github.com/greensock/gsap-skills), not copied from it.

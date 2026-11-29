@@ -13,7 +13,7 @@
 
 ### 让每一条感知反馈，都有据可查。
 
-**一个帮助 Agent 接入具身设备传感器反馈的 Skill。** 它指导使用者盘点设备、导出观测元数据、运行质量检查、做实物核对，并形成可复查的接入记录。结合 [Embodied Feedback Harness](../../docs/feedback-harness.md)，它把“传感器接上了”拆成具体问题：*何时采样？使用哪个时钟域和坐标系？单位是什么？标定标识是什么？设备有没有报告异常？*
+**一个帮助 Agent 接入具身设备传感器反馈的 Skill。** 它指导使用者盘点设备、导出观测元数据、运行质量检查、做实物核对，并形成可复查的接入记录。结合 [Embodied Feedback Harness](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md)，它把“传感器接上了”拆成具体问题：*何时采样？使用哪个时钟域和坐标系？单位是什么？标定标识是什么？设备有没有报告异常？*
 
 > **目标可以很大，已验证范围必须清楚。** 我们希望建立一个可复用的传感器与 Agent 之间的可信反馈接口，适用于机器人以及其他具身设备。**v0.1 目前只检查录制的 JSONL 元数据，验证依据是合成数据和自动化测试。** ROS 2 适配、真机标定和各 Agent 客户端的端到端安装仍待完成。
 
@@ -39,13 +39,13 @@ Skill 遵循 [Agent Skills 目录规范](https://agentskills.io/specification)�
 
 ### 安装
 
-如果已安装 Node.js 22.20 或更高版本，可尝试 [Skills CLI](https://github.com/vercel-labs/skills)：
+安装 Node.js 22.20 或更高版本后，可运行 [Skills CLI](https://github.com/vercel-labs/skills)：
 
 ```bash
 npx skills add https://github.com/ianhequn/agent-home-robot-hub --skill sensor-onboarding
 ```
 
-这是依据 CLI 的仓库安装用法提供的便捷命令；**目前未在每个客户端运行这条命令**。手动方式更直接：克隆仓库，把完整的 `skills/sensor-onboarding/` 目录复制到 Agent 配置的 Skills 目录，并保留根部的 `SKILL.md`。检查器仍在主仓库中，想让 Agent 执行检查时应保留本地克隆。
+命令遵循 CLI 的仓库安装用法；**目前尚未逐一验证所有客户端会话**。手动方式也可用：克隆仓库，把完整的 `skills/sensor-onboarding/` 目录复制到 Agent 配置的 Skills 目录，并保留根部的 `SKILL.md`。Skill 内自带[观测契约](references/observation-contract.md)；检查器仍在主仓库中，想让 Agent 执行检查时应保留本地克隆。
 
 ```bash
 git clone https://github.com/ianhequn/agent-home-robot-hub.git
@@ -72,7 +72,7 @@ python -m feedback_harness validate examples/synthetic_lidar.jsonl \
 
 ## 怎么看报告
 
-检查器输出含 `records`、`sensors`、`passed`、`issues` 的 JSON。退出码 `0` 为本次选择的元数据检查通过，`1` 为发现问题或文件为空，`2` 为参数或文件读取错误。完整字段、检查逻辑和边界见 [v0.1 契约](../../docs/feedback-harness.md)。
+检查器输出含 `records`、`sensors`、`passed`、`issues` 的 JSON。退出码 `0` 为本次选择的元数据检查通过，`1` 为发现问题或文件为空，`2` 为参数或文件读取错误。字段与检查逻辑见[随 Skill 安装的契约](references/observation-contract.md)和[项目完整契约](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md)。
 
 ## 下一步
 
@@ -83,4 +83,4 @@ python -m feedback_harness validate examples/synthetic_lidar.jsonl \
 
 ## 项目与许可
 
-本 Skill 属于[项目总站](../../README.md)，总站连接七个独立工程仓库。按仓库根目录的 [MIT License](../../LICENSE) 开源。展示图和网页为本项目原创，呈现方式参考了 [GSAP AI Skills](https://github.com/greensock/gsap-skills) 的清晰结构。
+本 Skill 在[主仓库](https://github.com/ianhequn/agent-home-robot-hub)开发；[项目总站存档](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/project-hub.md)连接七个独立工程仓库。按仓库根目录的 [MIT License](https://github.com/ianhequn/agent-home-robot-hub/blob/main/LICENSE) 开源。展示图和网页为本项目原创，呈现方式参考了 [GSAP AI Skills](https://github.com/greensock/gsap-skills) 的清晰结构。
