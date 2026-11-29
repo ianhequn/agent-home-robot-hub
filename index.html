@@ -20,7 +20,7 @@
   <a class="skip" href="#main">跳到正文</a>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="具身系统计划，返回顶部"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>EMBODIED<br>SYSTEMS LAB</span></a>
-    <nav class="desktop-nav" aria-label="主导航"><a href="#thesis">核心命题</a><a href="#architecture">系统架构</a><a href="#foundation">已有基础</a><a href="#roadmap">发展路线</a></nav>
+    <nav class="desktop-nav" aria-label="主导航"><a href="#contributions">开源贡献</a><a href="#thesis">核心命题</a><a href="#architecture">系统架构</a><a href="#foundation">已有基础</a><a href="#roadmap">发展路线</a></nav>
     <a class="header-link" href="https://github.com/ianhequn/agent-home-robot-hub" target="_blank" rel="noopener noreferrer">EXPLORE THE CODE <span aria-hidden="true">↗</span></a>
   </header>
 
@@ -46,6 +46,8 @@
         <div class="hero-bottom"><span>研究方向 / EMBODIED AI × ROBOTICS × EDGE SYSTEMS</span><a href="#thesis">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
       </div>
     </section>
+
+    <section class="contribution-section section-pad" id="contributions" aria-labelledby="contribution-title"><div class="page-wrap"><div class="section-top"><div class="section-index"><span>OPEN SOURCE / CURRENT WORK</span><span class="index-line"></span><span>当前主贡献</span></div><p class="section-note">可运行首版 · 仍待真机验证</p></div><div class="contribution-head"><h2 id="contribution-title" class="display-title reveal">让反馈可检查，<br><span class="muted">让接入有依据。</span></h2><p class="reveal">从散落的设备消息走向明确的观测契约。先构建可以运行、可以失败、可以复查的最小工具，再把流程开放给其他设备使用。</p></div><div class="contribution-grid"><a class="contribution-card reveal" href="https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md" target="_blank" rel="noopener noreferrer"><span class="card-meta">01 / RUNNABLE · V0.1</span><span class="contribution-glyph">⌁</span><h3>Embodied<br>Feedback Harness</h3><p>检查录制观测的时间、时钟域、坐标、单位、采样间隔与设备状态。输出逐条 JSON 报告和明确退出码。</p><span>查看接口与运行方式 ↗</span></a><a class="contribution-card reveal" href="https://github.com/ianhequn/agent-home-robot-hub/blob/main/skills/sensor-onboarding/SKILL.md" target="_blank" rel="noopener noreferrer"><span class="card-meta">02 / AGENT WORKFLOW · V0.1</span><span class="contribution-glyph">✳</span><h3>sensor-onboarding<br>Skill</h3><p>指导 Agent 盘点设备、导出元数据、运行检查与记录证据。未通过运行和物理核对的能力，不写成已接入。</p><span>阅读 Skill ↗</span></a></div><p class="contribution-boundary">当前只完成合成 JSONL 的元数据检查与流程说明；ROS 2 适配、仿真与真机对照和物理标定仍在后续路线中。</p></div></section>
 
     <section class="manifesto section-pad" id="thesis" aria-labelledby="thesis-title"><div class="page-wrap manifesto-grid">
       <div class="section-index"><span>01 / CORE THESIS</span><span class="index-line"></span><span>核心命题</span></div>

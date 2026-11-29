@@ -2,7 +2,16 @@
 
 **项目网页：**[具身系统计划](https://ianhequn.github.io/agent-home-robot-hub/) · [网页源码](index.html)
 
-本仓库是大创项目的**索引与进度入口**。现有代码分别保存在七个独立仓库；这里连接项目定义、已有实验、待集成模块和验证路线，不复制各仓库源码。
+本仓库是大创项目的**开源入口与集成实验场**。七个原工程仓库继续独立维护；这里承载跨仓库的接口检查工具、Agent 接入流程、项目状态和验证路线。
+
+## 当前主贡献
+
+| 贡献 | 现在能运行或使用的部分 | 尚待验证 |
+| --- | --- | --- |
+| [Embodied Feedback Harness v0.1](docs/feedback-harness.md) | 用 `python -m feedback_harness validate` 检查录制观测的时间、时钟域、坐标、单位和设备状态；附合成样例与测试 | ROS 2 接入、仿真／真机同源验证、物理标定 |
+| [`sensor-onboarding` Skill](skills/sensor-onboarding/SKILL.md) | 引导设备资料盘点、元数据导出、运行检查和形成证据记录 | 自动适配器生成、真实设备接入成功率 |
+
+最小试跑：`python -m feedback_harness validate examples/synthetic_lidar.jsonl --expected-frame lidar_scan_link --expected-unit m`。这是**元数据检查器的首版**，不代表已有通用硬件接入或自动生成机器人技能。
 
 **首个验证问题：**在受控室内环境和有限物品集合中，让机器人依据环境信息寻找目标物品、完成取回，并记录可重复的实验结果。长期目标是让新传感器、技能和平台通过明确接口接入。当前各组件仍处于分散验证阶段，**整机任务闭环尚未完成**。
 

@@ -4,6 +4,7 @@
 
 | 能力 | 目前可确认的基础 | 仍需完成的连接或验证 |
 | --- | --- | --- |
+| 反馈质量检查与接入流程 | [Embodied Feedback Harness v0.1](feedback-harness.md) 可检查合成 JSONL 元数据；[`sensor-onboarding` Skill](../skills/sensor-onboarding/SKILL.md) 给出接入步骤 | ROS 2 数据导出、仿真与真机样本、TF 与标定的物理核对 |
 | 底盘仿真、建图、导航 | [ChassisNav_02_u22_wsl](https://github.com/ianhequn/ChassisNav_02_u22_wsl) 有自建底盘 URDF、Gazebo、SLAM Toolbox 与 Nav2 配置和迭代 | 与统一观测、任务和机械臂接口联调；完整任务重复实验 |
 | 真机底盘 | [ros2_22_orangpi3b_261101](https://github.com/ianhequn/ros2_22_orangpi3b_261101) 有串口驱动及 IMU/轮速相关实现、分级验证记录 | 与仿真观测接口对齐，确认采样时间、坐标、标定和稳定性 |
 | 机械臂及数据流 | [ArmPi_Ultra_260913](https://github.com/ianhequn/ArmPi_Ultra_260913) 记录 ROS 2 控制、反馈与 LeRobot 流的真机验证 | 成为具备状态和失败反馈的操作技能；与移动底盘协同 |
