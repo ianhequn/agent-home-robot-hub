@@ -8,7 +8,7 @@
   <rect width="1280" height="420" fill="#111a17"/>
   <rect width="1280" height="420" fill="url(#grid)" opacity=".55"/>
   <path d="M0 0h1280M0 419h1280" stroke="#a3c14d" opacity=".6"/>
-  <g fill="#d8ff65" font-family="monospace" font-size="17" letter-spacing="3"><text x="54" y="55">EFH / AGENT SKILLS FORMAT</text><text x="1130" y="55">V0.1</text></g>
+  <g fill="#d8ff65" font-family="monospace" font-size="17" letter-spacing="3"><text x="54" y="55">EFH / AGENT SKILLS FORMAT</text><text x="1060" y="55">CORE EDITION</text></g>
   <text x="53" y="166" fill="#f4f7ee" font-family="Arial, sans-serif" font-weight="800" font-size="75" letter-spacing="-4">SENSOR</text>
   <text x="53" y="243" fill="#f4f7ee" font-family="Arial, sans-serif" font-weight="800" font-size="75" letter-spacing="-4">ONBOARDING<tspan fill="#d8ff65">.</tspan></text>
   <path d="M57 296h561" stroke="#506459"/>

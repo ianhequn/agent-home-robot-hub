@@ -11,7 +11,7 @@ Turn a new sensor feed into a reviewable observation record. The companion Embod
 ## Workflow
 
 1. Inspect the actual source, driver configuration, and device documentation. Record model, connection, message type, rate, sample clock, receive clock, `frame_id`, unit, calibration file or model, and device state. Mark missing facts as unknown; do not invent them.
-2. Read [the portable v0.1 contract](references/observation-contract.md). Export a short UTF-8 JSONL metadata recording. Leave raw images, scans, point clouds, and actuation data in their original channels. Preserve distinct clock IDs when clocks differ.
+2. Read [the portable Core Edition contract](references/observation-contract.md). Export a short UTF-8 JSONL metadata recording. Leave raw images, scans, point clouds, and actuation data in their original channels. Preserve distinct clock IDs when clocks differ.
 3. If a clone of [the source repository](https://github.com/ianhequn/agent-home-robot-hub) and Python 3.10+ are available, run `python -m feedback_harness validate <recording.jsonl> --expected-frame <frame> --expected-unit <unit>` **from the repository root**. Read the exit code and every issue in the JSON report. If the validator is unavailable, mark this check as not run rather than claiming a pass.
 4. For physical hardware, compare known directions, distances, or poses with observations. Check TF, calibration, mounting orientation, and units. A metadata pass is not evidence that the physical input is correct.
 5. Produce an onboarding record with data source and version, device conditions, exact command, report, physical cross-check, unresolved issues, and the status of each claim. Call a capability verified only when the evidence supports it.

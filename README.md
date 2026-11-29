@@ -9,7 +9,15 @@
   <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-F0F5E9?style=for-the-badge&labelColor=17231e">
 </p>
 
-<p align="center"><strong>Codex · Claude Code · Cursor · Windsurf · other Agent Skills clients</strong></p>
+<p align="center">
+  <img alt="Claude Code Skill" src="https://img.shields.io/badge/Claude-Skill-9B00A8?style=flat-square&labelColor=555555">
+  <img alt="Cursor compatible" src="https://img.shields.io/badge/Cursor-Compatible-178BC6?style=flat-square&labelColor=555555">
+  <img alt="GitHub Copilot ready" src="https://img.shields.io/badge/Copilot-Ready-65A30D?style=flat-square&labelColor=555555">
+  <img alt="Antigravity ready" src="https://img.shields.io/badge/Antigravity-Ready-ED7838?style=flat-square&labelColor=555555">
+  <img alt="Codex installation tested" src="https://img.shields.io/badge/Codex-Tested-0D9488?style=flat-square&labelColor=555555">
+</p>
+
+<p align="center"><sub>These badges describe Skill installation paths. They do not claim end-to-end agent or hardware tests.</sub></p>
 
 # sensor-onboarding
 
@@ -17,7 +25,7 @@
 
 The companion **Embodied Feedback Harness** makes the first quality gate executable. It checks recorded feedback for timestamp order, clock-domain consistency, expected frame and unit, sample gaps, delay thresholds, and device status. It emits a JSON report that can be kept with the device record.
 
-> **Our ambition:** a shared, evidence-driven entry point for feedback from robots, mobile platforms, manipulators, and other sensor-equipped devices. **What exists today:** one portable Skill workflow and a Python v0.1 metadata validator tested on synthetic JSONL. The ambition is a roadmap, not a claim of universal hardware integration.
+> **Our ambition:** a shared, evidence-driven entry point for feedback from robots, mobile platforms, manipulators, and other sensor-equipped devices. **Core Edition today:** one portable Skill workflow and a Python metadata validator tested on synthetic JSONL. The ambition is a roadmap, not a claim of universal hardware integration.
 
 ## Install the Skill
 
@@ -35,15 +43,15 @@ npx skills add https://github.com/ianhequn/agent-home-robot-hub --skill sensor-o
 
 The installed Skill contains its own [observation contract](skills/sensor-onboarding/references/observation-contract.md). **The Python validator is not bundled into the Skill installation**; clone this repository when the agent needs to run the check. A manual installation also works: copy the entire `skills/sensor-onboarding/` folder into your agent's configured Skills directory, keeping `SKILL.md` at its root.
 
-| Client | Skill use | Status here |
+| Agent route | Skill use | What we verified |
 | --- | --- | --- |
-| Codex | Install with the Skills CLI or copy the Skill directory. | Skills CLI installation from this GitHub URL passed in an isolated Codex-targeted project. |
-| Claude Code, Cursor, Windsurf and other [Agent Skills](https://agentskills.io/specification) clients | Install with the Skills CLI or copy the Skill directory. | Format validated; individual client sessions have not been tested here. |
-| GitHub Copilot or a client without this Skill loader | Point the client to [`SKILL.md`](skills/sensor-onboarding/SKILL.md) or adapt the instructions to its native mechanism. | Manual guidance; automatic loading is not claimed. |
+| Codex | Install with the Skills CLI. | GitHub URL installation passed in an isolated Codex-targeted project. |
+| Claude Code, Cursor, GitHub Copilot, Antigravity, Windsurf | Install with the Skills CLI, or use the client's native Skill directory. | CLI installation targets accepted the package and placed the Skill in isolated projects; runtime activation was not tested. [Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) and [Antigravity](https://codelabs.developers.google.com/getting-started-with-antigravity-skills) document native `SKILL.md` support. |
+| Any agent that can read Markdown | Provide [`SKILL.md`](skills/sensor-onboarding/SKILL.md) and its [contract](skills/sensor-onboarding/references/observation-contract.md) as task context. | Format-independent instruction fallback; no automatic discovery claim. |
 
-**Agent ready** means the Skill follows the open directory format and can be installed through clients that support it. It does not certify every client, sensor, or robot. The installed agent also needs local file and command access to run the validator.
+**Agent ready** means the same instructions have a native [Agent Skills](https://agentskills.io/specification) route and a plain-Markdown route for other agents. This does not certify every client, sensor, or robot. Running the validator also requires local file and command access.
 
-Installation check: the command above found one Skill and copied `SKILL.md` plus `references/observation-contract.md` to `.agents/skills/sensor-onboarding/` in an isolated Codex-targeted project. This checks installation, not automatic invocation or hardware behavior.
+Installation check: the GitHub URL command found one Skill and copied `SKILL.md` plus `references/observation-contract.md` to `.agents/skills/sensor-onboarding/` for Codex. Local-source CLI installs also completed for Claude Code, Cursor, Copilot, Antigravity, and Windsurf. These checks cover installation paths, not automatic invocation or hardware behavior.
 
 ## Run the feedback check
 
@@ -100,7 +108,9 @@ agent-home-robot-hub/
 ├── feedback_harness/                    Python validator CLI
 ├── examples/synthetic_lidar.jsonl       synthetic input fixture
 ├── tests/                                validator tests
-└── docs/feedback-harness.md             detailed v0.1 contract
+├── AGENTS.md                             Markdown-agent routing fallback
+├── .github/copilot-instructions.md        Copilot repository guidance
+└── docs/feedback-harness.md             detailed observation contract
 ```
 
 The schema recognizes `laser_scan`, `imu`, `rgb`, `odometry`, and `joint_state` labels. **Recognizing a label is not a driver or raw-data adapter.** Source-specific ROS 2 bridges, bag exporters, TF lookups, camera calibration, and real-device validation remain to be built.
@@ -111,12 +121,15 @@ When a sensor publishes data, an agent still needs to know *when* it was sampled
 
 This first version deliberately checks **metadata**, not raw images or point clouds. A valid report cannot establish that a lens is calibrated, a LiDAR is mounted correctly, or a robot can safely navigate.
 
-## Roadmap
+## Editions
 
-1. Export real `LaserScan` metadata from the existing Gazebo base and an Orange Pi run.
-2. Compare simulation and hardware records with the same checks; publish failures as well as passes.
-3. Add IMU and RGB source adapters and measure the work needed for each new device.
-4. Test installation and use across agent clients, then report compatibility from evidence.
+| Edition | Status | Scope |
+| --- | --- | --- |
+| **Core Edition** | Available | Agent onboarding workflow, portable metadata contract, Python validator, synthetic fixture and tests. |
+| **ROS Bridge Edition** | Planned | Export real `LaserScan` metadata from Gazebo and Orange Pi runs; compare passing and failing cases with the same checks. |
+| **Multi-Sensor Edition** | Planned | Add IMU and RGB source adapters, measure the work needed for each new device, and test agent runtime use. |
+
+These are development stages, not a claim that planned adapters already exist. The wire-format field `schema_version: "0.1"` remains in examples because the current checker requires that value.
 
 The broader robotics work and seven related repositories remain documented in the [project hub](docs/project-hub.md). The [bilingual Skill website](https://ianhequn.github.io/agent-home-robot-hub/skills/sensor-onboarding/) provides a visual introduction.
 

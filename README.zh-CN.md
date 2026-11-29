@@ -9,7 +9,15 @@
   <img alt="MIT 许可证" src="https://img.shields.io/badge/License-MIT-F0F5E9?style=for-the-badge&labelColor=17231e">
 </p>
 
-<p align="center"><strong>Codex · Claude Code · Cursor · Windsurf · 其他支持 Agent Skills 的客户端</strong></p>
+<p align="center">
+  <img alt="Claude Code Skill" src="https://img.shields.io/badge/Claude-Skill-9B00A8?style=flat-square&labelColor=555555">
+  <img alt="Cursor Compatible" src="https://img.shields.io/badge/Cursor-Compatible-178BC6?style=flat-square&labelColor=555555">
+  <img alt="GitHub Copilot Ready" src="https://img.shields.io/badge/Copilot-Ready-65A30D?style=flat-square&labelColor=555555">
+  <img alt="Antigravity Ready" src="https://img.shields.io/badge/Antigravity-Ready-ED7838?style=flat-square&labelColor=555555">
+  <img alt="Codex Tested" src="https://img.shields.io/badge/Codex-Tested-0D9488?style=flat-square&labelColor=555555">
+</p>
+
+<p align="center"><sub>标识表示有 Skill 安装路径，不代表已经完成各 Agent 的端到端运行或真机测试。</sub></p>
 
 # sensor-onboarding
 
@@ -17,7 +25,7 @@
 
 配套的 **Embodied Feedback Harness** 把第一道质量门变成可运行工具：检查时间戳顺序、时钟域、预期坐标系与单位、采样间隔、延迟阈值和设备状态，并输出可保存的 JSON 报告。
 
-> **长期目标：**为机器人、小车、机械臂和其他有传感器的设备建立共用的、基于证据的反馈接入入口。**当前已完成：**一份可导入的 Skill 流程和一个在合成 JSONL 上验证的 Python v0.1 元数据检查器。长期目标是路线，不代表已完成通用硬件集成。
+> **长期目标：**为机器人、小车、机械臂和其他有传感器的设备建立共用的、基于证据的反馈接入入口。**当前 Core Edition：**一份可导入的 Skill 流程和一个在合成 JSONL 上验证的 Python 元数据检查器。长期目标是路线，不代表已完成通用硬件集成。
 
 ## 安装 Skill
 
@@ -35,15 +43,15 @@ npx skills add https://github.com/ianhequn/agent-home-robot-hub --skill sensor-o
 
 安装后的 Skill 自带[观测契约](skills/sensor-onboarding/references/observation-contract.md)。**Python 检查器不随 Skill 一起安装**；要让 Agent 执行检查，仍需克隆本仓库。手动安装时，把完整的 `skills/sensor-onboarding/` 目录复制到 Agent 的 Skills 目录，保留目录根部的 `SKILL.md`。
 
-| 客户端 | 接入方式 | 本项目验证范围 |
+| Agent 接入路径 | 接入方式 | 本项目验证范围 |
 | --- | --- | --- |
-| Codex | 使用 Skills CLI 安装，或复制 Skill 目录。 | 已在隔离项目中用上述 GitHub URL 完成面向 Codex 的安装。 |
-| Claude Code、Cursor、Windsurf 等支持 [Agent Skills 规范](https://agentskills.io/specification) 的客户端 | 使用 Skills CLI 安装，或复制 Skill 目录。 | 已验证格式；尚未逐一测试客户端会话。 |
-| GitHub Copilot 或没有相同 Skill 加载机制的客户端 | 让客户端读取 [`SKILL.md`](skills/sensor-onboarding/SKILL.md)，或按其原生指令机制适配。 | 手动指导，不宣称自动加载。 |
+| Codex | 使用 Skills CLI 安装。 | 已在隔离项目中用 GitHub URL 完成安装。 |
+| Claude Code、Cursor、GitHub Copilot、Antigravity、Windsurf | 使用 Skills CLI 或客户端原生 Skill 目录。 | 本地来源安装已在隔离项目落位；未测试客户端运行时是否自动触发。[Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) 与 [Antigravity](https://codelabs.developers.google.com/getting-started-with-antigravity-skills) 的官方文档支持 `SKILL.md`。 |
+| 任何能读取 Markdown 的 Agent | 将 [`SKILL.md`](skills/sensor-onboarding/SKILL.md) 和[观测契约](skills/sensor-onboarding/references/observation-contract.md)作为任务上下文提供。 | 通用指令接入路径，不宣称自动发现。 |
 
-**Agent ready** 表示 Skill 遵循开放目录格式，可由支持该格式的客户端安装；不等于每个平台、每类传感器、每台机器人都已验证。运行检查器还需要本地文件和命令执行能力。
+**Agent ready** 表示同一流程既有 [Agent Skills](https://agentskills.io/specification) 原生路径，也有面向其他 Agent 的纯 Markdown 路径；不等于每个平台、每类传感器、每台机器人都已验证。运行检查器还需要本地文件和命令执行能力。
 
-安装检查：上述命令在隔离项目中识别出一个 Skill，并把 `SKILL.md` 与 `references/observation-contract.md` 复制到 `.agents/skills/sensor-onboarding/`。这验证的是安装，不代表自动调用或硬件行为已经验证。
+安装检查：GitHub URL 命令在隔离项目中为 Codex 安装了 Skill，并复制了 `SKILL.md` 与 `references/observation-contract.md`。本地来源安装也在 Claude Code、Cursor、Copilot、Antigravity、Windsurf 的目标位置完成。这些只验证安装路径，不代表自动调用或硬件行为已经验证。
 
 ## 运行反馈检查
 
@@ -100,7 +108,9 @@ agent-home-robot-hub/
 ├── feedback_harness/                    Python 检查器
 ├── examples/synthetic_lidar.jsonl       合成样例
 ├── tests/                                检查器测试
-└── docs/feedback-harness.md             v0.1 详细契约
+├── AGENTS.md                             通用 Markdown Agent 入口
+├── .github/copilot-instructions.md        Copilot 仓库指引
+└── docs/feedback-harness.md             观测详细契约
 ```
 
 契约可识别 `laser_scan`、`imu`、`rgb`、`odometry` 和 `joint_state` 类型标签。**能识别标签，不代表已有对应驱动或原始数据适配器。** ROS 2 数据桥接、bag 导出、TF 查询、相机标定与真机验证仍待实现。
@@ -111,12 +121,15 @@ agent-home-robot-hub/
 
 首版只检查**元数据**，不读取原始图像或点云。报告通过不能证明镜头已标定、雷达安装正确或机器人能安全导航。
 
-## 下一步
+## 版本阶段
 
-1. 从已有 Gazebo 底盘和香橙派运行中导出真实的 `LaserScan` 元数据。
-2. 用同一套检查对照仿真与硬件记录，同时公开失败和通过案例。
-3. 增加 IMU、RGB 数据源适配，并测量新增设备的实际工作量。
-4. 逐一验证 Agent 客户端的安装和使用，再根据证据报告兼容性。
+| 版本阶段 | 状态 | 内容 |
+| --- | --- | --- |
+| **Core Edition** | 已发布 | Agent 接入流程、可随 Skill 安装的元数据契约、Python 检查器、合成样例与测试。 |
+| **ROS Bridge Edition** | 计划中 | 从 Gazebo 和香橙派运行中导出真实 `LaserScan` 元数据，用同一套检查对照通过和失败案例。 |
+| **Multi-Sensor Edition** | 计划中 | 增加 IMU、RGB 数据源适配，测量新增设备的工作量，并测试 Agent 运行时调用。 |
+
+这些是开发阶段名称，不表示计划中的适配器已经实现。样例里的 `schema_version: "0.1"` 是当前检查器要求的协议字段，仍需保留。
 
 更广的机器人项目和七个关联仓库仍保留在[项目总站文档](docs/project-hub.md)中。[中英文 Skill 网页](https://ianhequn.github.io/agent-home-robot-hub/skills/sensor-onboarding/)提供可视化入口。
 

@@ -9,13 +9,21 @@
   <img alt="MIT licensed" src="https://img.shields.io/badge/License-MIT-F4F7EE?style=for-the-badge&labelColor=17231e">
 </p>
 
+<p align="center">
+  <img alt="Claude Code Skill" src="https://img.shields.io/badge/Claude-Skill-9B00A8?style=flat-square&labelColor=555555">
+  <img alt="Cursor compatible" src="https://img.shields.io/badge/Cursor-Compatible-178BC6?style=flat-square&labelColor=555555">
+  <img alt="GitHub Copilot ready" src="https://img.shields.io/badge/Copilot-Ready-65A30D?style=flat-square&labelColor=555555">
+  <img alt="Antigravity ready" src="https://img.shields.io/badge/Antigravity-Ready-ED7838?style=flat-square&labelColor=555555">
+  <img alt="Codex installation tested" src="https://img.shields.io/badge/Codex-Tested-0D9488?style=flat-square&labelColor=555555">
+</p>
+
 # sensor-onboarding
 
 ### Make every observation accountable.
 
 **A Skill for onboarding sensor feedback into embodied systems with an explicit evidence trail.** It guides an agent through device inventory, observation metadata export, automated checks, physical verification, and a reviewable onboarding record. Paired with the [Embodied Feedback Harness](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md), it turns ambiguous “the sensor is connected” claims into concrete questions: *when was it sampled, in which clock and frame, in what unit, with which calibration identifier, and in what device state?*
 
-> **Big ambition, small verified core.** Our direction is an open, reusable trust boundary between sensors and agents across robots and other embodied devices. **v0.1 currently validates recorded JSONL metadata and has only been exercised with synthetic data and unit tests.** ROS 2 adapters, real hardware calibration, and cross-agent end-to-end installation are future work.
+> **Big ambition, small verified core.** Our direction is an open, reusable trust boundary between sensors and agents across robots and other embodied devices. **Core Edition currently validates recorded JSONL metadata with synthetic data and unit tests.** ROS 2 adapters, real hardware calibration, and end-to-end runtime tests across agents are future work.
 
 ## What this contributes
 
@@ -35,8 +43,8 @@ The Skill follows the [Agent Skills directory format](https://agentskills.io/spe
 | Agent environment | Route | Verification in this project |
 | --- | --- | --- |
 | Codex | Install or copy the Skill folder. | Skills CLI installation from the GitHub URL passed in an isolated Codex-targeted project. |
-| Claude Code, Cursor, Windsurf and other Agent Skills clients | Install or copy the Skill folder using that client's Skill mechanism. | Format validated; individual client sessions not tested here. |
-| GitHub Copilot or a client without Skill loading | Open [`SKILL.md`](SKILL.md) as task guidance or adapt it to that client's instruction mechanism. | Manual guidance only; no automatic Skill loading claim. |
+| Claude Code, Cursor, GitHub Copilot, Antigravity, Windsurf | Install or copy the Skill folder using that client's Skill mechanism. | Skills CLI local-source installation targets passed; runtime activation not tested. |
+| Any agent that reads Markdown | Provide [`SKILL.md`](SKILL.md) and the [contract](references/observation-contract.md) as task context. | Manual, format-independent route; automatic discovery not claimed. |
 
 ### Install
 
@@ -73,14 +81,17 @@ Expected workflow: **identify the data source → capture timestamps and clock d
 
 ## Read the report
 
-The validator emits JSON with `records`, `sensors`, `passed`, and `issues`. Exit code `0` means the recorded metadata passed the selected checks; `1` means issues were found or the file is empty; `2` means an argument or file-read error. See the [portable v0.1 contract](references/observation-contract.md) and the [full project contract](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md).
+The validator emits JSON with `records`, `sensors`, `passed`, and `issues`. Exit code `0` means the recorded metadata passed the selected checks; `1` means issues were found or the file is empty; `2` means an argument or file-read error. See the [portable Core Edition contract](references/observation-contract.md) and the [full project contract](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md).
 
-## Roadmap
+## Editions
 
-1. Export real `LaserScan` metadata from the existing Gazebo base and an Orange Pi hardware run.
-2. Compare the two with the same contract and publish failing as well as passing cases.
-3. Add IMU and RGB adapters, then measure the effort needed for each new source.
-4. Only after repeated evidence, assess whether the workflow is transferable across devices and agent clients.
+| Edition | Status | Scope |
+| --- | --- | --- |
+| Core Edition | Available | Skill workflow, metadata contract and validator, synthetic fixture and tests. |
+| ROS Bridge Edition | Planned | Export real `LaserScan` metadata from Gazebo and Orange Pi runs; publish failures as well as passes. |
+| Multi-Sensor Edition | Planned | Add IMU and RGB adapters, measure integration effort, and test agent runtime use. |
+
+The `schema_version: "0.1"` value in examples is a wire-format requirement of the current validator, not the public edition name.
 
 ## Project and license
 

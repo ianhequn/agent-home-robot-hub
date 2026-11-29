@@ -9,13 +9,21 @@
   <img alt="MIT 许可证" src="https://img.shields.io/badge/License-MIT-F4F7EE?style=for-the-badge&labelColor=17231e">
 </p>
 
+<p align="center">
+  <img alt="Claude Code Skill" src="https://img.shields.io/badge/Claude-Skill-9B00A8?style=flat-square&labelColor=555555">
+  <img alt="Cursor Compatible" src="https://img.shields.io/badge/Cursor-Compatible-178BC6?style=flat-square&labelColor=555555">
+  <img alt="GitHub Copilot Ready" src="https://img.shields.io/badge/Copilot-Ready-65A30D?style=flat-square&labelColor=555555">
+  <img alt="Antigravity Ready" src="https://img.shields.io/badge/Antigravity-Ready-ED7838?style=flat-square&labelColor=555555">
+  <img alt="Codex Tested" src="https://img.shields.io/badge/Codex-Tested-0D9488?style=flat-square&labelColor=555555">
+</p>
+
 # sensor-onboarding
 
 ### 让每一条感知反馈，都有据可查。
 
 **一个帮助 Agent 接入具身设备传感器反馈的 Skill。** 它指导使用者盘点设备、导出观测元数据、运行质量检查、做实物核对，并形成可复查的接入记录。结合 [Embodied Feedback Harness](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md)，它把“传感器接上了”拆成具体问题：*何时采样？使用哪个时钟域和坐标系？单位是什么？标定标识是什么？设备有没有报告异常？*
 
-> **目标可以很大，已验证范围必须清楚。** 我们希望建立一个可复用的传感器与 Agent 之间的可信反馈接口，适用于机器人以及其他具身设备。**v0.1 目前只检查录制的 JSONL 元数据，验证依据是合成数据和自动化测试。** ROS 2 适配、真机标定和各 Agent 客户端的端到端安装仍待完成。
+> **目标可以很大，已验证范围必须清楚。** 我们希望建立一个可复用的传感器与 Agent 之间的可信反馈接口，适用于机器人以及其他具身设备。**Core Edition 目前只检查录制的 JSONL 元数据，验证依据是合成数据和自动化测试。** ROS 2 适配、真机标定和各 Agent 客户端的运行时验证仍待完成。
 
 ## 当前开源贡献
 
@@ -35,8 +43,8 @@ Skill 遵循 [Agent Skills 目录规范](https://agentskills.io/specification)�
 | Agent 环境 | 使用方式 | 本项目验证情况 |
 | --- | --- | --- |
 | Codex | 按其 Skill 机制安装或复制目录。 | 已在隔离项目中使用 GitHub URL 完成 Skills CLI 安装。 |
-| Claude Code、Cursor、Windsurf 等支持 Agent Skills 的客户端 | 按各客户端的 Skill 机制安装或复制目录。 | 已验证格式；尚未逐一测试客户端会话。 |
-| GitHub Copilot 或尚无 Skill 加载机制的客户端 | 把 [`SKILL.md`](SKILL.md) 作为任务说明阅读，或适配其指令机制。 | 仅为手动接入说明，不宣称自动加载。 |
+| Claude Code、Cursor、GitHub Copilot、Antigravity、Windsurf | 按各客户端的 Skill 机制安装或复制目录。 | Skills CLI 本地来源安装目标已通过；未测试运行时自动触发。 |
+| 任何能读 Markdown 的 Agent | 把 [`SKILL.md`](SKILL.md) 和[契约](references/observation-contract.md)作为任务上下文。 | 与平台格式无关的手动接入，不宣称自动发现。 |
 
 ### 安装
 
@@ -75,12 +83,15 @@ python -m feedback_harness validate examples/synthetic_lidar.jsonl \
 
 检查器输出含 `records`、`sensors`、`passed`、`issues` 的 JSON。退出码 `0` 为本次选择的元数据检查通过，`1` 为发现问题或文件为空，`2` 为参数或文件读取错误。字段与检查逻辑见[随 Skill 安装的契约](references/observation-contract.md)和[项目完整契约](https://github.com/ianhequn/agent-home-robot-hub/blob/main/docs/feedback-harness.md)。
 
-## 下一步
+## 版本阶段
 
-1. 从已有 Gazebo 底盘仿真和香橙派真机运行中导出真实的 `LaserScan` 元数据。
-2. 用同一契约对照两端数据，公开通过与失败案例。
-3. 增加 IMU 和 RGB 适配，并记录新增数据源的实际接入工作量。
-4. 取得重复验证证据后，再评估跨设备和跨 Agent 的可迁移程度。
+| 版本阶段 | 状态 | 内容 |
+| --- | --- | --- |
+| Core Edition | 已发布 | Skill 流程、元数据契约与检查器、合成样例和测试。 |
+| ROS Bridge Edition | 计划中 | 从 Gazebo 和香橙派运行中导出真实 `LaserScan` 元数据，公开通过与失败案例。 |
+| Multi-Sensor Edition | 计划中 | 增加 IMU、RGB 适配，测量接入工作量，并测试 Agent 运行时调用。 |
+
+样例中的 `schema_version: "0.1"` 是当前检查器要求的协议字段，不是对外版本阶段名称。
 
 ## 项目与许可
 

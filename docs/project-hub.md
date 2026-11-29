@@ -10,7 +10,7 @@
 
 | 贡献 | 现在能运行或使用的部分 | 尚待验证 |
 | --- | --- | --- |
-| [Embodied Feedback Harness v0.1](feedback-harness.md) | 用 `python -m feedback_harness validate` 检查录制观测的时间、时钟域、坐标、单位和设备状态；附合成样例与测试 | ROS 2 接入、仿真／真机同源验证、物理标定 |
+| [Embodied Feedback Harness Core Edition](feedback-harness.md) | 用 `python -m feedback_harness validate` 检查录制观测的时间、时钟域、坐标、单位和设备状态；附合成样例与测试 | ROS 2 接入、仿真／真机同源验证、物理标定 |
 | [`sensor-onboarding` Skill](../skills/sensor-onboarding/SKILL.md) | 引导设备资料盘点、元数据导出、运行检查和形成证据记录 | 自动适配器生成、真实设备接入成功率 |
 
 最小试跑：`python -m feedback_harness validate examples/synthetic_lidar.jsonl --expected-frame lidar_scan_link --expected-unit m`。这是**元数据检查器的首版**，不代表已有通用硬件接入或自动生成机器人技能。

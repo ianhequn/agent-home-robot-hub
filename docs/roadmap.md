@@ -12,7 +12,7 @@
 
 ## 阶段 1：常见传感器观测接口
 
-当前先发布了 [Embodied Feedback Harness v0.1](feedback-harness.md)：它只检查合成 JSONL 元数据，尚未完成本阶段的仿真／真机接入验收。
+当前先发布了 [Embodied Feedback Harness Core Edition](feedback-harness.md)：它只检查合成 JSONL 元数据，尚未完成本阶段的仿真／真机接入验收。
 
 先选一个最小跨环境样例，例如仿真与真机的 2D 激光雷达。适配器记录：
 

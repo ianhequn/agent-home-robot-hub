@@ -1,4 +1,4 @@
-# Observation contract v0.1
+# Observation contract Core Edition
 
 Read this file when you need to export sensor metadata or interpret a Harness report. It travels with the `sensor-onboarding` Skill when the folder is installed. The executable validator remains in the [source repository](https://github.com/ianhequn/agent-home-robot-hub).
 

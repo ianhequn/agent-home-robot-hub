@@ -1,4 +1,4 @@
-# Embodied Feedback Harness · v0.1
+# Embodied Feedback Harness · Core Edition
 
 **当前贡献：**一个零第三方依赖的反馈元数据检查器，以及配套的 [`sensor-onboarding` Skill](../skills/sensor-onboarding/SKILL.md)。代码已开源；目前只用合成 JSONL 和自动化测试验证，ROS 2 仿真／真机适配仍待实现。
 
@@ -28,7 +28,7 @@ python -m unittest discover -s tests -v
 
 检查器打印 JSON 报告。退出码 `0` 表示全部通过，`1` 表示记录存在问题或文件为空，`2` 表示参数或文件读取错误。样例数据是**合成数据**，不是一次真机测试。
 
-## v0.1 观测契约
+## Core Edition 观测契约
 
 每行一个 JSON 对象，必填字段如下：
 
