@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">sensor-onboarding — make every observation accountable</title>
+  <desc id="desc">Editorial instrument panel with a sensor waveform, timestamp marks, and an observation gate.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#34413b" stroke-width="1"/></pattern>
+    <linearGradient id="trace" x1="0" x2="1"><stop stop-color="#d8ff65"/><stop offset="1" stop-color="#58e5c1"/></linearGradient>
+  </defs>
+  <rect width="1280" height="420" fill="#111a17"/>
+  <rect width="1280" height="420" fill="url(#grid)" opacity=".55"/>
+  <path d="M0 0h1280M0 419h1280" stroke="#a3c14d" opacity=".6"/>
+  <g fill="#d8ff65" font-family="monospace" font-size="17" letter-spacing="3"><text x="54" y="55">EFH / AGENT SKILLS FORMAT</text><text x="1130" y="55">V0.1</text></g>
+  <text x="53" y="166" fill="#f4f7ee" font-family="Arial, sans-serif" font-weight="800" font-size="75" letter-spacing="-4">SENSOR</text>
+  <text x="53" y="243" fill="#f4f7ee" font-family="Arial, sans-serif" font-weight="800" font-size="75" letter-spacing="-4">ONBOARDING<tspan fill="#d8ff65">.</tspan></text>
+  <path d="M57 296h561" stroke="#506459"/>
+  <text x="55" y="338" fill="#b9c9be" font-family="monospace" font-size="21">OBSERVE  /  VALIDATE  /  RECORD</text>
+  <text x="55" y="382" fill="#d8ff65" font-family="monospace" font-size="15" letter-spacing="2">AGENT READY  ·  HUMAN VERIFIABLE</text>
+  <g transform="translate(686 86)">
+    <rect width="528" height="273" rx="2" fill="#17231e" stroke="#58705e"/>
+    <text x="25" y="34" fill="#9eaf9f" font-family="monospace" font-size="14" letter-spacing="2">LIVE OBSERVATION / SCHEMATIC</text>
+    <path d="M23 66h482M23 120h482M23 174h482M23 228h482" stroke="#314139"/>
+    <path d="M24 141h48l21-48 34 103 25-63 26 0 26-42 24 98 31-60 45 0 20-50 29 107 31-58 26 0 21-36 29 41 30-18" fill="none" stroke="url(#trace)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="448" cy="128" r="7" fill="#d8ff65"/>
+    <text x="25" y="255" fill="#d8ff65" font-family="monospace" font-size="14">TIME ✓</text><text x="161" y="255" fill="#d8ff65" font-family="monospace" font-size="14">FRAME ✓</text><text x="327" y="255" fill="#d8ff65" font-family="monospace" font-size="14">STATUS ✓</text>
+  </g>
+</svg>
